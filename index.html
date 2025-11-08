@@ -1,0 +1,119 @@
+<!-- ex.1) by using above one with template literals -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #main1{
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            animation: animi1 10s ease 0s infinite;
+        }
+        @keyframes animi1{
+            0%{background-color: lightblue}
+            20%{background-color: rgb(243, 179, 179)}
+            40%{background-color: lightcyan}
+            60%{background-color: lightgoldenrodyellow}
+            80%{background-color: lightgrey}
+            100%{background-color: lightyellow}
+
+        }
+        #main2{
+            display: flex;
+            flex-direction: column;
+            margin: auto;
+            align-items: center;
+            justify-content: center;
+            border:3px inset gold;
+            width:45%;
+            height:45%;
+            background-color: rgb(241, 250, 232);
+            border-radius: 10%;
+            font-weight: bold;
+        }
+        #main2:hover{
+            box-shadow: 0px 0px 7px 7px silver;
+        }
+        
+        #main2 button{
+            width:40%;
+            height:3rem;
+            margin:2% 0%;
+            border:2px inset gold;
+            background-color: rgb(189, 251, 251);
+            border-radius: 20%;
+            cursor: pointer;
+        }
+        #main2 button:hover{
+            color:white;
+            background-color: rgb(111, 111, 111);
+            font-weight: bold;
+            box-shadow: 0px 0px 4px 2px silver;
+        }
+        #main2 button:active{
+            color:red;
+            background-color:white;
+            font-weight: bold;
+            box-shadow: 0px 0px 4px 2px silver;
+        }
+    </style>
+</head>
+<body>
+    <div id="main1">
+        <div id="main2">
+            <h3 style=" text-shadow: 0px 0px 4px slateblue" >Date & Time Now</h3>
+            <h2 style="color:red; text-shadow: 0px 0px 4px slateblue;" id="a1"></h2>
+            <button onclick="today()">Date-Month-Year</button>
+            <button onclick="time()">Time Now</button>
+            <button onclick="timeToday()">Date-Time</button>
+        </div>
+    </div>
+        
+
+
+
+    <script>
+        function today(){
+            let a=new Date();
+            let day=a.getDate()
+            let year=a.getFullYear();
+            let month=a.getMonth()+1;
+            document.getElementById('a1').innerText=`date : ${day} / ${month} /  ${year}`
+
+        }
+
+        function time(){
+            let a=new Date();
+            let hour=a.getHours();
+            let min=a.getMinutes();
+            let sec=a.getSeconds();
+            let millisec=a.getMilliseconds();
+            let final=document.getElementById('a1').innerText=`Time - ${hour} : ${min} : ${sec} : ${millisec}`
+        }
+        function timeToday(){
+            let a=new Date();
+            let day=a.getDate()
+            let year=a.getFullYear();
+            let month=a.getMonth()+1;
+            let hour=a.getHours();
+            let min=a.getMinutes();
+            let sec=a.getSeconds();
+            let millisec=a.getMilliseconds();
+            document.getElementById('a1').innerText=`date : ${day} / ${month} /  ${year}   & \n Time  ${hour} : ${min} : ${sec} : ${millisec}`
+       
+
+        }
+
+        
+
+// setInterval(time,1000)
+    </script>
+
+
+
+</body>
+</html>
+
